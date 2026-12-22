@@ -18,9 +18,13 @@ export default withMermaid(
       hostname: siteUrl,
     },
     transformPageData(pageData) {
-      const canonicalUrl = `${siteUrl}${pageData.relativePath
-        .replace(/\/index\.md$/, "/")
-        .replace(/\.md$/, "")}`;
+      // relativePath has no leading slash ("index.md", "docs/index.md"), so the
+      // slash after the hostname is added here, exactly once. As in the sitemap,
+      // index pages end in a slash and other pages have no extension.
+      const pagePath = pageData.relativePath
+        .replace(/(^|\/)index\.md$/, "$1")
+        .replace(/\.md$/, "");
+      const canonicalUrl = `${siteUrl}/${pagePath}`;
 
       pageData.frontmatter = pageData.frontmatter || {};
       pageData.frontmatter.head = pageData.frontmatter.head || [];

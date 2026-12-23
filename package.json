@@ -35,5 +35,9 @@
         "@algolia/client-search"
       ]
     }
+  },
+  "overrides": {
+    "vite": "^6.4.6",
+    "katex": "^0.18.2"
   }
 }

@@ -21,7 +21,7 @@
     "migrate:hugo": "node ./scripts/migrate-hugo-to-vitepress.mjs"
   },
   "dependencies": {
-    "medium-zoom": "^1.1.0"
+    "medium-zoom": "^1.1.2"
   },
   "devDependencies": {
     "mermaid": "^11.16.0",
